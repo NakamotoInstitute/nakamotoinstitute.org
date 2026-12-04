@@ -17,7 +17,7 @@ import {
 import { i18nTranslation } from "@/lib/i18n/i18nTranslation";
 import { generateHrefLangs, getLocaleParams } from "@/lib/i18n/utils";
 import { urls } from "@/lib/urls";
-import { formatDate } from "@/utils/dates";
+import { formatDate, formatTimeAttr } from "@/utils/dates";
 import { formatEmailSource, formatPostSource } from "@/utils/strings";
 
 import { ContentBox, ContentBoxBody } from "@satoshi/components/ContentBox";
@@ -99,7 +99,7 @@ async function SatoshiQuote({ t, locale, quote }: SatoshiQuoteProps) {
           ) : null}
           <div>{t("date_colon")}</div>
           <div>
-            <time dateTime={quote.date.toISOString().slice(0, 10)}>
+            <time dateTime={formatTimeAttr(quote.date, "DAY")}>
               {formatDate(locale, quote.date, { dateStyle: "long" })}
             </time>
           </div>
