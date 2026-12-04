@@ -99,12 +99,8 @@ async function SatoshiQuote({ t, locale, quote }: SatoshiQuoteProps) {
           ) : null}
           <div>{t("date_colon")}</div>
           <div>
-            <time dateTime={quote.date.toISOString()}>
-              {formatDate(locale, quote.date, {
-                dateStyle: "long",
-                timeStyle: quote.whitepaper ? undefined : "long",
-                hourCycle: "h24",
-              })}
+            <time dateTime={quote.date.toISOString().slice(0, 10)}>
+              {formatDate(locale, quote.date, { dateStyle: "long" })}
             </time>
           </div>
         </div>
