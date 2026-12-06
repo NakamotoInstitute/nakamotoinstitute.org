@@ -21,6 +21,40 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
 
+  server-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: sni
+          POSTGRES_PASSWORD: sni
+          POSTGRES_DB: sni
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U sni" --health-interval 2s
+          --health-timeout 2s --health-retries 15
+    env:
+      POSTGRES_USER: sni
+      POSTGRES_PASSWORD: sni
+      POSTGRES_HOST: 127.0.0.1
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: sni
+      API_KEY: ci
+      ENVIRONMENT: LOCAL
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.3.3
+        with:
+          version: "0.13.9"
+      - run: uv sync
+      - run: uv run pytest
+      - name: Models match migrations (new Locale needs a migration)
+        run: uv run alembic upgrade head && uv run alembic check
+
   client-lint:
     runs-on: ubuntu-latest
     defaults:
