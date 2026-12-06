@@ -68,3 +68,5 @@ jobs:
       - run: bun run lint
       - run: bun run format:check
       - run: bun run typecheck
+      - name: Generated API client matches openapi.json
+        run: bun run generate-api && git diff --exit-code lib/api/generated
