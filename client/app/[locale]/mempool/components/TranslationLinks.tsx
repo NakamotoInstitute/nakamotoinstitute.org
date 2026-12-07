@@ -18,13 +18,18 @@ export const TranslationLinks = ({
   translations,
   urlFunc,
 }: TranslationLinksProps) => {
+  const languageNames = new Intl.DisplayNames(locale, {
+    type: "language",
+    fallback: "none",
+  });
+
   return (
     <RenderedItemsList
       as={as}
       locale={locale}
       items={translations}
       renderItem={(item) => {
-        const name = languages[item.locale];
+        const name = languageNames.of(item.locale) ?? languages[item.locale];
         return <Link href={urlFunc(item)}>{name}</Link>;
       }}
     />
