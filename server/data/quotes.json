@@ -476,31 +476,31 @@
   {
     "email_id": "1",
     "text": "I've been working on a new electronic cash system that's fully peer-to-peer, with no trusted third party.",
-    "date": "2008-11-01",
+    "date": "2008-10-31",
     "categories": ["bitcoin-design"]
   },
   {
     "email_id": "1",
     "text": "The main properties: \n Double-spending is prevented with a peer-to-peer network.\n No mint or other trusted parties.\n Participants can be anonymous.\n New coins are made from Hashcash style proof-of-work.\n The proof-of-work for new coin generation also powers the network to prevent double-spending.",
-    "date": "2008-11-01",
+    "date": "2008-10-31",
     "categories": ["bitcoin-design"]
   },
   {
     "email_id": "2",
     "text": "Long before the network gets anywhere near as large as that, it would be safe for users to use Simplified Payment Verification (section 8) to check for double spending, which only requires having the chain of block headers, or about 12KB per day.",
-    "date": "2008-11-02",
+    "date": "2008-11-03",
     "categories": ["double-spending"]
   },
   {
     "email_id": "2",
     "text": "Only people trying to create new coins would need to run network nodes.",
-    "date": "2008-11-02",
+    "date": "2008-11-03",
     "categories": ["nodes"]
   },
   {
     "email_id": "2",
     "text": "At first, most users would run network nodes, but as the network grows beyond a certain point, it would be left more and more to specialists with server farms of specialized hardware. A server farm would only need to have one node on the network and the rest of the LAN connects with that one node.",
-    "date": "2008-11-02",
+    "date": "2008-11-03",
     "categories": ["nodes"]
   },
   {
@@ -530,13 +530,13 @@
   {
     "email_id": "4",
     "text": "Yes, but we can win a major battle in the arms race and gain a new territory of freedom for several years.",
-    "date": "2008-11-07",
+    "date": "2008-11-06",
     "categories": ["motives"]
   },
   {
     "email_id": "4",
     "text": "Governments are good at cutting off the heads of a centrally controlled networks like Napster, but pure P2P networks like Gnutella and Tor seem to be holding their own.",
-    "date": "2008-11-07",
+    "date": "2008-11-06",
     "categories": ["p2p-networks", "government"]
   },
   {
@@ -626,37 +626,37 @@
   {
     "email_id": "10",
     "text": "When there are multiple double-spent versions of the same transaction, one and only one will become valid.",
-    "date": "2008-11-11",
+    "date": "2008-11-10",
     "categories": ["double-spending"]
   },
   {
     "email_id": "10",
     "text": "The receiver of a payment must wait an hour or so before believing that it's valid. The network will resolve any possible double-spend races by then.",
-    "date": "2008-11-11",
+    "date": "2008-11-10",
     "categories": ["double-spending"]
   },
   {
     "email_id": "10",
     "text": "The guy who received the double-spend that became invalid never thought he had it in the first place. His software would have shown the transaction go from \"unconfirmed\" to \"invalid\". If necessary, the UI can be made to hide transactions until they're sufficiently deep in the block chain.",
-    "date": "2008-11-11",
+    "date": "2008-11-10",
     "categories": ["double-spending"]
   },
   {
     "email_id": "10",
     "text": "The target time between blocks will probably be 10 minutes. Every block includes its creation time. If the time is off by more than 36 hours, other nodes won't work on it. If the timespan over the last 6*24*30 blocks is less than 15 days, blocks are being generated too fast and the proof-of-work difficulty doubles. Everyone does the same calculation with the same chain data, so they all get the same result at the same link in the chain.",
-    "date": "2008-11-11",
+    "date": "2008-11-10",
     "categories": ["difficulty"]
   },
   {
     "email_id": "10",
     "text": "Instantant non-repudiability is not a feature, but it's still much faster than existing systems. Paper cheques can bounce up to a week or two later. Credit card transactions can be contested up to 60 to 180 days later. Bitcoin transactions can be sufficiently irreversible in an hour or two.",
-    "date": "2008-11-11",
+    "date": "2008-11-10",
     "categories": ["transactions"]
   },
   {
     "email_id": "10",
     "text": "With the transaction fee based incentive system I recently posted, nodes would have an incentive to include all the paying transactions they receive.",
-    "date": "2008-11-11",
+    "date": "2008-11-10",
     "categories": ["nodes"]
   },
   {
@@ -674,61 +674,61 @@
   {
     "email_id": "12",
     "text": "It's very attractive to the libertarian viewpoint if we can explain it properly. I'm better with code than with words though.",
-    "date": "2008-11-13",
+    "date": "2008-11-14",
     "categories": ["motives"]
   },
   {
     "email_id": "13",
     "text": "I'll try and hurry up and release the sourcecode as soon as possible to serve as a reference to help clear up all these implementation questions.",
-    "date": "2008-11-17",
+    "date": "2008-11-15",
     "categories": ["releases"]
   },
   {
     "email_id": "13",
     "text": "A basic transaction is just what you see in the figure in section 2. A signature (of the buyer) satisfying the public key of the previous transaction, and a new public key (of the seller) that must be satisfied to spend it the next time.",
-    "date": "2008-11-17",
+    "date": "2008-11-15",
     "categories": ["transactions"]
   },
   {
     "email_id": "13",
     "text": "There's no need for reporting of \"proof of double spending\" like that. If the same chain contains both spends, then the block is invalid and rejected. \n Same if a block didn't have enough proof-of-work. That block is invalid and rejected. There's no need to circulate a report about it. Every node could see that and reject it before relaying it.",
-    "date": "2008-11-17",
+    "date": "2008-11-15",
     "categories": ["double-spending"]
   },
   {
     "email_id": "13",
     "text": "We're not \"on the lookout\" for double spends to sound the alarm and catch the cheater. We merely adjudicate which one of the spends is valid. Receivers of transactions must wait a few blocks to make sure that resolution has had time to complete. Would be cheaters can try and simultaneously double-spend all they want, and all they accomplish is that within a few blocks, one of the spends becomes valid and the others become invalid. Any later double-spends are immediately rejected once there's already a spend in the main chain.",
-    "date": "2008-11-17",
+    "date": "2008-11-15",
     "categories": ["double-spending"]
   },
   {
     "email_id": "13",
     "text": "The proof-of-work is a Hashcash style SHA-256 collision finding. It's a memoryless process where you do millions of hashes a second, with a small chance of finding one each time. The 3 or 4 fastest nodes' dominance would only be proportional to their share of the total CPU power. Anyone's chance of finding a solution at any time is proportional to their CPU power.",
-    "date": "2008-11-17",
+    "date": "2008-11-15",
     "categories": ["proof-of-work", "mining"]
   },
   {
     "email_id": "13",
     "text": "There will be transaction fees, so nodes will have an incentive to receive and include all the transactions they can. Nodes will eventually be compensated by transaction fees alone when the total coins created hits the pre-determined ceiling.",
-    "date": "2008-11-17",
+    "date": "2008-11-15",
     "categories": ["bitcoin-economics"]
   },
   {
     "email_id": "14",
     "text": "The credential that establishes someone as real is the ability to supply CPU power.",
-    "date": "2008-11-17",
+    "date": "2008-11-15",
     "categories": ["proof-of-work"]
   },
   {
     "email_id": "14",
     "text": "The race is to spread your transaction on the network first. Think 6 degrees of freedom -- it spreads exponentially. It would only take something like 2 minutes for a transaction to spread widely enough that a competitor starting late would have little chance of grabbing very many nodes before the first one is overtaking the whole network. During those 2 minutes, the merchant's nodes can be watching for a double-spent transaction. The double-spender would not be able to blast his alternate transaction out to the world without the merchant getting it, so he has to wait before starting. \n If the real transaction reaches 90% and the double-spent tx reaches 10%, the double-spender only gets a 10% chance of not paying, and 90% chance his money gets spent. For almost any type of goods, that's not going to be worth it for the scammer.",
-    "date": "2008-11-17",
+    "date": "2008-11-15",
     "categories": ["double-spending"]
   },
   {
     "email_id": "14",
     "text": "If a merchant actually has a problem with theft, they can make the customer wait 2 minutes, or wait for something in e-mail, which many already do. If they really want to optimize, and it's a large download, they could cancel the download in the middle if the transaction comes back double-spent. If it's website access, typically it wouldn't be a big deal to let the customer have access for 5 minutes and then cut off access if it's rejected. Many such sites have a free trial anyway.",
-    "date": "2008-11-17",
+    "date": "2008-11-15",
     "categories": ["transactions"]
   },
   {
