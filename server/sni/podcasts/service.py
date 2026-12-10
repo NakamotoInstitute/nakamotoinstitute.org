@@ -24,7 +24,7 @@ async def get_home_podcasts(*, db_session: AsyncSession) -> Sequence[Podcast]:
 async def get_podcast_by_slug(slug: str, *, db_session: AsyncSession) -> Podcast | None:
     query = (
         select(Podcast)
-        .options(joinedload(Podcast.episodes).options(joinedload(Episode.content)))
+        .options(selectinload(Podcast.episodes).options(joinedload(Episode.content)))
         .filter_by(slug=slug)
     )
 

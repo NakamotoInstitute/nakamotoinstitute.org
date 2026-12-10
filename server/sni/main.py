@@ -1,6 +1,4 @@
-from contextlib import asynccontextmanager
-
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.routing import APIRoute
 from fastapi.staticfiles import StaticFiles
 
@@ -26,14 +24,15 @@ def generate_operation_id(route: APIRoute) -> str:
     return f"{tag}-{route.name}"
 
 
-@asynccontextmanager
-async def lifespan(_: FastAPI):
+def sync_debug_content() -> None:
     if settings.ENVIRONMENT.is_debug:
         update_content()
-    yield
 
 
-app = FastAPI(lifespan=lifespan, generate_unique_id_function=generate_operation_id)
+app = FastAPI(
+    dependencies=[Depends(sync_debug_content, scope="lifespan")],
+    generate_unique_id_function=generate_operation_id,
+)
 
 if settings.API_KEY:
     app.add_middleware(APIKeyMiddleware)
